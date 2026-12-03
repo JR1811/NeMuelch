@@ -44,7 +44,7 @@ public class CargoCrateScreenHandler extends ScreenHandler implements InventoryH
         int slotX = 58;
         int slotY = 83;
         for (int i = 0; i < CRATE_SLOT_COUNT; i++) {
-            this.addSlot(new CargoCrateSlot(this.inventory, i, slotX, slotY));
+            this.addSlot(new CargoCrateSlot(this.inventory, playerInventory.player, i, slotX, slotY));
             slotX += 22;
         }
 
@@ -114,11 +114,6 @@ public class CargoCrateScreenHandler extends ScreenHandler implements InventoryH
     @Override
     public boolean canUse(PlayerEntity player) {
         return canUse(this.context, player, NeMuelchBlocks.CARGO_CRATE);
-    }
-
-    @Override
-    public boolean canInsertIntoSlot(Slot slot) {
-        return this.player().isCreative() || this.player().isSpectator();
     }
 
     @Override
