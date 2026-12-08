@@ -193,6 +193,7 @@ public class NemuelchTranslationGenerator extends FabricLanguageProvider {
         builder.add("info.nemuelch.climbing_prevention_zone", "Region prevents climbing");
         builder.add("info.nemuelch.dice.result", "Result score: %s | Nearby resting dice sum: %s");
         builder.add("info.nemuelch.food_modification.apply_effects", "Your stomach turns upside down");
+        builder.add("info.nemuelch.cargo_crate.not_empty", "Crate is not empty, remove content first");
 
 
         builder.add(NeMuelchBiomes.ACIDIC_PLAINS.getEntryId(), "Acidic Plains");

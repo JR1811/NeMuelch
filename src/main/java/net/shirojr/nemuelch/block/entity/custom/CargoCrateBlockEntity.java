@@ -293,7 +293,7 @@ public class CargoCrateBlockEntity extends BlockEntity implements NamedScreenHan
     public void readNbt(NbtCompound nbt) {
         super.readNbt(nbt);
 
-        this.inventory.readNbt(nbt.getCompound(NeMuelchNbtKeys.INVENTORY));
+        this.inventory.readNbt(nbt);
 
         if (nbt.contains(NeMuelchNbtKeys.ORIGINAL)) {
             NbtCompound inventoryNbt = nbt.getCompound(NeMuelchNbtKeys.ORIGINAL);

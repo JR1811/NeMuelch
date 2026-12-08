@@ -15,6 +15,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import net.shirojr.nemuelch.block.custom.SpikeTrapBlock;
+import net.shirojr.nemuelch.block.custom.storage.CargoCrateBlock;
 import net.shirojr.nemuelch.compat.cca.component.BlightChunkComponent;
 import net.shirojr.nemuelch.compat.cca.component.RottenMeatDigestionComponent;
 import net.shirojr.nemuelch.compat.cca.implementation.MonsterComponent;
@@ -50,6 +51,12 @@ public class AttackEvents implements AttackEntityCallback, AttackBlockCallback, 
             ActionResult spikeResult = spikeTrapBlock.onAttackBlock(player, state);
             if (spikeResult != ActionResult.PASS) {
                 return spikeResult;
+            }
+        }
+        if (state.getBlock() instanceof CargoCrateBlock cargoCrateBlock) {
+            ActionResult crateResult = cargoCrateBlock.interact(player, world, hand, pos, direction);
+            if (crateResult != ActionResult.PASS) {
+                return crateResult;
             }
         }
         return ActionResult.PASS;

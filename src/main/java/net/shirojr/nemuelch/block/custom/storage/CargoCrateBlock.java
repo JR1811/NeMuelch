@@ -1,5 +1,6 @@
 package net.shirojr.nemuelch.block.custom.storage;
 
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBlockTags;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -21,6 +22,7 @@ import net.minecraft.state.StateManager;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.state.property.Properties;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ItemScatterer;
@@ -42,7 +44,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 @SuppressWarnings("deprecation")
-public class CargoCrateBlock extends BlockWithEntity {
+public class CargoCrateBlock extends BlockWithEntity implements AttackBlockCallback {
     public static final DirectionProperty FACING = Properties.FACING;
     public static final IntProperty OFFSET_X = IntProperty.of("offset_x", 0, 2);
     public static final IntProperty OFFSET_Y = IntProperty.of("offset_y", 0, 2);
@@ -268,6 +270,20 @@ public class CargoCrateBlock extends BlockWithEntity {
 
     public static void playCloseSound(ServerWorld world, Vec3d pos) {
         world.playSound(null, pos.x, pos.y, pos.z, SoundEvents.BLOCK_BARREL_CLOSE, SoundCategory.BLOCKS, 2f, 0.8f);
+    }
+
+    @Override
+    public ActionResult interact(PlayerEntity player, World world, Hand hand, BlockPos pos, Direction direction) {
+        BlockState state = world.getBlockState(pos);
+        if (player.isCreative() || !(state.getBlock() instanceof CargoCrateBlock)) return ActionResult.PASS;
+        CachedBlockPosition corePos = CargoCrateBlock.getCore(world, pos);
+        if (corePos == null) return ActionResult.PASS;
+        if (!(corePos.getBlockEntity() instanceof CargoCrateBlockEntity blockEntity)) return ActionResult.PASS;
+        if (!blockEntity.getInventory().isEmpty()) {
+            player.sendMessage(Text.translatable("info.nemuelch.cargo_crate.not_empty"), true);
+            return ActionResult.FAIL;
+        }
+        return ActionResult.PASS;
     }
 
     public enum Part implements StringIdentifiable {
