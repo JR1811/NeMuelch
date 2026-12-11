@@ -27,6 +27,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.rpgz.access.InventoryAccess;
+import net.shirojr.nemuelch.NeMuelchComponents;
 import net.shirojr.nemuelch.compat.cca.component.BlightEntityComponent;
 import net.shirojr.nemuelch.compat.cca.implementation.FoodModificationComponent;
 import net.shirojr.nemuelch.compat.cca.implementation.MiscEntityComponent;
@@ -422,6 +423,7 @@ public abstract class LivingEntityMixin extends Entity implements Attackable, Ge
 
     @Inject(method = "applyFoodEffects", at = @At("HEAD"))
     private void addFoodModificationEffects(ItemStack stack, World world, LivingEntity targetEntity, CallbackInfo ci) {
+        if (!NeMuelchComponents.FOOD_MODIFICATION.isProvidedBy(targetEntity)) return;
         FoodModificationComponent.get(targetEntity).consumeFood(stack);
     }
 }

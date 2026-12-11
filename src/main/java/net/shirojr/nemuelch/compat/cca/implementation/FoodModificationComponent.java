@@ -7,7 +7,6 @@ import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
@@ -33,12 +32,12 @@ import java.util.List;
 
 public class FoodModificationComponent implements Component, ServerTickingComponent, AutoSyncedComponent {
     public static final Identifier KEY = NeMuelch.getId("food_modification");
-    private final PlayerEntity player;
+    private final LivingEntity provider;
 
     private final Object2IntLinkedOpenHashMap<FoodModificationEntry> activeEntries = new Object2IntLinkedOpenHashMap<>();
 
-    public FoodModificationComponent(PlayerEntity player) {
-        this.player = player;
+    public FoodModificationComponent(LivingEntity provider) {
+        this.provider = provider;
     }
 
     public static FoodModificationComponent get(LivingEntity entity) {
@@ -81,14 +80,14 @@ public class FoodModificationComponent implements Component, ServerTickingCompon
 
     @Override
     public void serverTick() {
-        if (this.activeEntries.isEmpty() || !this.player.isAlive()) return;
+        if (this.activeEntries.isEmpty() || !this.provider.isAlive()) return;
         boolean changed = false;
         var iterator = this.activeEntries.object2IntEntrySet().fastIterator();
         while (iterator.hasNext()) {
             Object2IntMap.Entry<FoodModificationEntry> entry = iterator.next();
             int remaining = entry.getIntValue() - 1;
             if (remaining <= 0) {
-                entry.getKey().applyEffects(this.player);
+                entry.getKey().applyEffects(this.provider);
                 iterator.remove();
                 changed = true;
             } else {
@@ -152,7 +151,7 @@ public class FoodModificationComponent implements Component, ServerTickingCompon
     }
 
     public void sync() {
-        if (!(this.player.getWorld() instanceof ServerWorld)) return;
-        NeMuelchComponents.FOOD_MODIFICATION.sync(this.player);
+        if (!(this.provider.getWorld() instanceof ServerWorld)) return;
+        NeMuelchComponents.FOOD_MODIFICATION.sync(this.provider);
     }
 }
