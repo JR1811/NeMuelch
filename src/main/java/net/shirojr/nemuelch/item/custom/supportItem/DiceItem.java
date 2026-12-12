@@ -59,7 +59,7 @@ public class DiceItem extends Item implements InnerOuterColoring {
     public static void playShakeSound(World world, Vec3d pos) {
         if (!(world instanceof ServerWorld serverWorld)) return;
         float pitch = MathHelper.lerp(world.getRandom().nextFloat(), 0.8f, 1f);
-        serverWorld.playSound(null, pos.x, pos.y, pos.z, NeMuelchSounds.DICE_SHAKE, SoundCategory.PLAYERS, 2f, pitch);
+        serverWorld.playSound(null, pos.x, pos.y, pos.z, NeMuelchSounds.DICE_SHAKE, SoundCategory.PLAYERS, 0.7f, pitch);
     }
 
     public static void playPickupSound(World world, Vec3d pos) {
